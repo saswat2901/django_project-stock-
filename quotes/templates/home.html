@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{% if ticker %}
+    {{ ticker }}
+{% endif %}
+
+{% if api %}
+    <h1>{{ api.name }}</h1><br/>
+    Currency: ${{ api.currency }}<br/>
+    Date: {{ api.datetime }}<br/>
+    Change (%): {{ api.percent_change }}<br/>
+{% endif %}
+
+{% endblock %}

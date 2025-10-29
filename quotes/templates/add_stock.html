@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Add Stock</h1>
+<br>
+
+<form action="{% url 'add_stock' %}" method="POST" class="d-flex ms-3" role="search">
+  {% csrf_token %}
+  <input class="form-control me-2" type="search" placeholder="Enter stock symbol (e.g. AAPL)" name="ticker" aria-label="Search" />
+  <button class="btn btn-outline-success" type="submit">Get Quote</button>
+</form>
+
+<br>
+
+<table class="table table-striped">
+  <thead class="thead-dark">
+    <tr>
+      <th>Company Symbol</th>
+      <th>Currency</th>
+      <th>Date</th>
+      <th>Change (%)</th>
+      <th>Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for stock in output %}
+    <tr>
+      <td>{{ stock.ticker }}</td>
+      <td>{{ stock.currency }}</td>
+      <td>{{ stock.datetime }}</td>
+      <td>{{ stock.percent_change }}</td>
+      <td><a href="{% url 'delete' stock.id %}" class="btn btn-danger btn-sm">Delete</a></td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5" class="text-center">No stocks added yet.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
