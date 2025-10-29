@@ -77,9 +77,3 @@ def delete(request, stock_id):
     stock = Stock.objects.get(pk=stock_id)
     stock.delete()
     return redirect('add_stock')
-
-
-def delete_stock(request, stock_id):
-    # stock = Stock.objects.get(pk=stock_id)
-    # stock.delete()
-    return redirect(request,'delete_stock.html',{})
